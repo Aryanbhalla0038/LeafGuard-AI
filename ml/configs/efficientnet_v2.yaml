@@ -1,0 +1,39 @@
+# LeafGuard AI — Training Configuration
+# EfficientNetV2-Small baseline
+
+experiment:
+  name: leafguard_efficientnetv2_s
+  description: "Baseline training with EfficientNetV2-Small on PlantVillage"
+
+data:
+  dir: data
+  img_size: 224
+  num_workers: 4
+
+model:
+  backbone: tf_efficientnetv2_s
+  num_classes: 38
+  pretrained: true
+  dropout: 0.3
+  enable_severity: true
+
+training:
+  epochs: 50
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_epochs: 5
+  patience: 10
+  use_mixup: true
+  focal_gamma: 2.0
+
+augmentation:
+  random_resize_crop: [0.7, 1.0]
+  horizontal_flip: 0.5
+  vertical_flip: 0.3
+  color_jitter: 0.3
+  coarse_dropout: 0.3
+
+output:
+  save_dir: checkpoints
+  log_dir: logs
