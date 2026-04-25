@@ -6,7 +6,9 @@ import './App.css'
    Intelligent Plant Disease Detection Dashboard
    ═══════════════════════════════════════════════════════════ */
 
-const API_BASE = 'http://127.0.0.1:8008'
+const API_BASE = import.meta.env.PROD 
+  ? window.location.origin 
+  : 'http://127.0.0.1:8008'
 
 const CROP_ICONS = {
   Apple: '🍎', Blueberry: '🫐', Cherry: '🍒', Corn: '🌽',

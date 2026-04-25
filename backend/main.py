@@ -19,7 +19,8 @@ from PIL import Image
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 # Add paths
@@ -377,12 +378,15 @@ def _get_top_diseases() -> List[Dict]:
     ]
 
 
+# ── Static Files (Frontend) ──────────────────────────────────────
+# Mount the React build directory (after it's built in the Dockerfile)
+try:
+    app.mount("/", StaticFiles(directory="static", html=True), name="static")
+except Exception as e:
+    print(f"[Backend] Warning: Static files directory not found. Frontend will not be served locally. Error: {e}")
+
 # ── Run ──────────────────────────────────────────────────────────
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(
-        "main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,
-    )
+    # Port 7860 is required for Hugging Face Spaces
+    uvicorn.run(app, host="0.0.0.0", port=7860)
